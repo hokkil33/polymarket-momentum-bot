@@ -15,6 +15,7 @@ import type { Config } from '../types/index.js';
 import type { MomentumLagStrategy } from '../strategy.js';
 import type { RiskManager } from '../risk-manager.js';
 import { DashboardStateAggregator } from './state.js';
+import { getValidationErrors, hasValidationErrors } from '../config.js';
 import logger from '../utils/logger.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -138,6 +139,15 @@ export class DashboardServer {
     this.app.get('/api/config', (_req: Request, res: Response) => {
       const config = this.stateAggregator.getSanitizedConfig();
       res.json(config);
+    });
+
+    // Get config validation errors
+    this.app.get('/api/config/validation', (_req: Request, res: Response) => {
+      const errors = getValidationErrors();
+      res.json({
+        hasErrors: hasValidationErrors(),
+        errors,
+      });
     });
 
     // Update config

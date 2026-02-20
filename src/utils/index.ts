@@ -6,3 +6,4 @@ export * from './logger.js';
 export * from './volatility.js';
 export * from './helpers.js';
 export * from './csv.js';
+export * from './config-schema.js';
